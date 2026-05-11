@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Anoshay Kaif</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;700&family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+    --rich-black: #030303;
+    --deep-grey: #121212;
+    /* Blue ko replace karke vibrant pink-purple gradient/color dein */
+    --accent-purple: #bd5fff; 
+    --pink-purple: linear-gradient(135deg, #ff61d2 0%, #bd5fff 100%);
+    --text-gray: #8892b0;
+}
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--rich-black);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            padding: 2rem 5%; z-index: 1000;
+        }
+        .logo { font-weight: 700; color: var(--electric-blue); font-size: 1.2rem; letter-spacing: 1px; }
+
+        /* Sections */
+        section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        #work {
+            z-index: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .white-container {
+            background-color: white;
+            color: #111;
+            border-radius: 40px;
+            padding: 100px 60px 500px 60px; /* Niche padding barhadi overlap ke liye */
+            width: 95%;
+            max-width: 1600px;
+            
+            /* HEIGHT INCREASED HERE */
+            min-height: 300vh; /* Isse scroll barh jayega */
+            
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+
+        /* --- PAGE 3: DEEP OVERLAP GREY CONTAINER --- */
+        #contact {
+            z-index: 5;
+            margin-top: -450px; /* Deep overlap */
+            padding-bottom: 80px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+.grey-container {
+    background-color: var(--deep-grey);
+    color: white;
+    border-radius: 40px;
+    padding: 120px 60px;
+    width: 95%;
+    max-width: 1600px;
+    min-height: 100vh;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    
+    /* Pehle yahan -40px shadow tha, usay kam kar dein */
+    box-shadow: 0 -10px 50px rgba(0,0,0,0.5); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+}
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px; margin-top: 60px;
+        }
+        .project-card {
+            background: #f8f9fa; padding: 50px; border-radius: 25px; border: 1px solid #eee;
+            min-height: 400px; /* Cards ki height bhi barhadi taake section bhara lage */
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 40px; padding: 18px 45px;
+            border: 1px solid var(--electric-blue); 
+            color: white; text-decoration: none; 
+            border-radius: 50px; transition: 0.3s;
+        }
+        .btn:hover { background: var(--electric-blue); box-shadow: 0 0 30px var(--electric-blue); }
+
+        /* Indicators */
+        .indicators {
+            position: fixed; left: 30px; top: 50%; transform: translateY(-50%);
+            z-index: 1000; list-style: none;
+        }
+        .indicators li { margin: 15px 0; font-size: 0.7rem; color: var(--text-gray); }
+        /* --- YAHAN SE COPY KAREIN --- LOGO SECTION*/
+        .marquee-wrapper {
+        width: 100%;
+        overflow: hidden;
+        padding: 40px 0;
+        background: transparent;
+        position: relative;
+        mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+        margin-top: 800px; /* Robot se gap dene ke liye margin barha diya */
+    }
+
+    .marquee-content {
+        display: flex;
+        gap: 80px;
+        width: max-content;
+        margin-left: 44%; /* 0% matlab bilkul left, 10% matlab thoda sa right move ho jayegi */
+        /* Scroll-driven animation logic */
+        animation: scroll-right linear forwards;
+        animation-timeline: scroll(root); 
+    }
+
+    .logo-item {
+        height: 35px;
+        filter: grayscale(100%) brightness(0.8);
+        opacity: 0.6;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        font-weight: bold;
+        font-family: 'Space Grotesk';
+        color: white;
+        letter-spacing: 2px;
+    }
+
+    @keyframes scroll-right {
+        from { transform: translateX(-50%); }
+        to { transform: translateX(0%); }
+    }
+        /* --- YAHAN TAK --- */
+        /* --- UPDATED BENTO GRID START --- */
+/* Parent Section Setup */
+ /* Parent Section Setup */
+/* Container ko clean karein */
+#home {
+    height: 200vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #000000; /* Pure Black Shimmer Look */
+}
+/* Side Glows (Blue Lights) */
+.glow-left, .glow-right {
+    position: absolute;
+    top: 15%;
+    transform: translateY(-50%);
+    width: 100px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.glow-left {
+    left: 0;
+    /* Left se right ki taraf gradient */
+    background: linear-gradient(to right, rgba(59, 130, 246, 0.4) 0%, transparent 100%);
+}
+.glow-right {
+    right: 0;
+    /* Right se left ki taraf gradient */
+    background: linear-gradient(to left, rgba(59, 130, 246, 0.4) 0%, transparent 100%);
+}
+
+/* Background Shimmer Effect */
+#home::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 80%);
+    pointer-events: none;
+}
+.hero-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(80px, 15vw, 220px);
+    line-height: 0.85;
+    letter-spacing: -5px;
+    z-index: 1; /* Text niche rahega */
+    text-align: center;
+}
+
+.bento-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); 
+    gap: 5px; 
+    
+    /* Pehle wali width aur negative margin hata dein */
+    width: 200%; /* Isay thora bara rakhein taake screen se bahar boxes nazar ayein */
+    margin-left: 0; 
+    margin-top: 5px;
+}
+
+/* Animation Logic */
+.bento-left {
+    /* Animation ko 0 se start karein */
+    animation: slide-left linear forwards;
+    animation-timeline: scroll(root);
+}
+
+@keyframes slide-left {
+    from { 
+        transform: translateX(0%); 
+    }
+    to { 
+        /* Isay itna move karein ke boxes left screen se bahar nikal jayein */
+        transform: translateX(-30%); 
+    }
+}
+/* 2. RIGHT Moving Grid (Reverse Direction) */
+.bento-right {
+    /* Isay shuruat mein thora left push karein taake right side par move hone ki jagah ho */
+    margin-left: -60%; 
+    animation: slide-right linear forwards;
+    animation-timeline: scroll(root);
+}
+
+@keyframes slide-right {
+    from { transform: translateX(0%); }
+    to { transform: translateX(40%); } /* Right ki taraf slide */
+}
+
+.bento-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    backdrop-filter: blur(12px);
+    height: 280px; /* Fixed height yahan de dein */
+    overflow: hidden; /* Image bahar na nikle */
+}
+/* Image styling */
+.bento-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Poore box ko cover karne ke liye */
+    opacity: 0.4; /* Taake text saaf nazar aaye */
+    z-index: 0;
+}
+
+.bento-item h3, .bento-item p {
+    z-index: 2; /* Text ko image ke upar rakhne ke liye */
+}
+    /* Mobile ke liye grid ko 2 columns mein convert kar dena */
+    @media (max-width: 1200px) {
+        .bento-container {
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: auto;
+        }
+    }
+    /* Scroll-driven text fill effect yeh about me section kelye */
+    /* About Section Spline Container */
+.about-spline-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Yeh parent section ki height lega */
+    z-index: -1;
+    overflow: hidden;
+}
+.about-spline-bg iframe {
+    width: 100vw;
+    height: 30vh; /* Screen ki poori height cover karega */
+    border: none;
+    
+    /* Height adjust karne ke liye scale aur Y-axis use karein */
+    transform: scale(1.4) translateY(0%); 
+    object-fit: cover;
+}
+.reveal-text {
+    position: relative;
+    z-index: 10;
+    font-size: clamp(4rem, 15vw, 12rem); 
+    font-family: 'Space Grotesk'; 
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    color: transparent; 
+    -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+    
+    /* Margin aur Position Adjustment */
+    margin-top: -10px; /* Is value ko barhane se text mazeed upar chala jayega */
+    display: block;
+    width: 100%;
+    text-align: center;
+
+    animation: fill-text linear forwards;
+    animation-timeline: view();
+    
+    /* Animation range settings */
+    animation-range: entry 100% entry 250%; 
+}
+
+
+
+@keyframes fill-text {
+    to {
+        color: white;
+        -webkit-text-stroke: 1px white;
+    }
+}
+
+/* Purani .spline-container ko isse replace karein */
+.spline-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 5;
+    overflow: hidden;
+    
+    /* Ye container clicks ko ignore karega taake buttons work karein */
+    pointer-events: none; 
+}
+/* Yeh nayi class hai, ise spline-container ke niche paste kar dein */
+.blocker {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 150px; 
+    height: 50px;  
+    background: var(--rich-black); 
+    z-index: 10;
+    pointer-events: none; 
+}
+
+/* Iframe ki width/height check karein */
+.spline-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    
+    /* Aapki pasand ki percentage alignment */
+    transform: scale(1.2) translateX(25%); 
+    
+    /* YEH LINE ADD KAREIN: Iframe mouse ko respond karega */
+    pointer-events: auto; 
+}
+
+/* Modern Fade-In Animation */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px); /* Thoda niche se upar ayega */
+    animation: fadeInUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 0.5s; /* Robot aur title ke baad load hoga */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Container for Heart and Text */
+.about-content-flex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 5%;
+    z-index: 10;
+}
+
+/* Scroll Animation for Heart */
+/* Sab images ke liye common setting */
+.floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1; /* Text ke niche rakhne ke liye 1, upar ke liye 100 */
+}
+
+.scroll-element {
+    position: absolute;
+    height: auto;
+    opacity: 1; /* Full brightness */
+    animation: moveRightScroll linear forwards;
+    animation-timeline: scroll(root);
+}
+
+/* --- Animation 1: Left to Right --- */
+.move-to-right {
+    animation: moveRightScroll linear forwards;
+    animation-timeline: scroll(root);
+}
+
+@keyframes moveRightScroll {
+    from { transform: translateX(-10vw) rotate(0deg); }
+    to { transform: translateX(120vw) rotate(15deg); }
+}
+
+/* --- Animation 2: Right to Left --- */
+.move-to-left {
+    animation: moveLeftScroll linear forwards;
+    animation-timeline: scroll(root);
+}
+
+@keyframes moveLeftScroll {
+    from { 
+        /* Right side se start karega */
+        transform: translateX(110vw) rotate(0deg); 
+    }
+    to { 
+        /* Left ki taraf move karega */
+        transform: translateX(-50vw) rotate(-15deg); 
+    }
+}
+
+/* --- Position Adjustments --- */
+/* Inki basic position set karne ke liye */
+.el-heart  { width: 400px; top: 10%; left: -30%; }   /* Left se 5% door */
+.el-crown  { width: 200px; top: 55%; right: 115%; } /* Right se 110% door */
+.el-statue { width: 300px; top: 20%; left: 110%; }  /* Left se 15% door */
+.el-cloudy { width: 300px; top: 60%; right: -30%; }  /* Right se 5% door */
+
+.scroll-element {
+    position: absolute;
+    opacity: 1;
+    z-index: 1; /* Reveal text ke niche rehne ke liye */
+    pointer-events: none;
+}
+
+
+.visual-side {
+    position: absolute; /* Ye text se alag ho jayegi */
+    top: 30%;           /* Upar se doori (20%, 50px, etc) */
+    left: 0%;          /* Left se doori */
+    z-index: 1;
+}
+
+.scroll-heart {
+    width: 250px;
+    animation: moveHeartRight linear forwards; /* Naya naam */
+    animation-timeline: scroll(root);
+}
+/* --- Animation 1: Apni jagah se Right ki taraf jayegi --- */
+.move-to-right {
+    animation: moveRightScroll linear forwards;
+    animation-timeline: scroll(root);
+}
+
+@keyframes moveRightScroll {
+    from { 
+        transform: translateX(0) rotate(0deg); 
+    }
+    to { 
+        /* Screen ke bahar nikalne ke liye value barha dein */
+        transform: translateX(100vw) rotate(15deg); 
+    }
+}
+
+/* --- Animation 2: Apni jagah se Left ki taraf jayegi --- */
+.move-to-left {
+    animation: moveLeftScroll linear forwards;
+    animation-timeline: scroll(root);
+}
+
+@keyframes moveLeftScroll {
+    from { 
+        transform: translateX(0) rotate(0deg); 
+    }
+    to { 
+        /* Left ki taraf screen se bahar */
+        transform: translateX(-100vw) rotate(-15deg); 
+    }
+}
+/* Responsive adjustment */
+@media (max-width: 900px) {
+    .about-content-flex { flex-direction: column; text-align: center; }
+    .scroll-heart { width: 200px; }
+}
+/* --- Fade In Animation for Technical Skills Cards --- */
+/* --- Updated Project Cards with Pink-Purple Theme --- */
+.project-card {
+    background: #f8f9fa; 
+    padding: 50px; 
+    border-radius: 35px; /* Thoda zyada rounded for premium look */
+    border: 1px solid rgba(189, 95, 255, 0.1); /* Subtle purple border */
+    min-height: 400px;
+    transition: all 0.4s ease; /* Hover effect ke liye */
+    
+    /* Animation settings */
+    opacity: 0;
+    transform: translateY(100px); 
+    
+    /* Scroll-driven logic */
+    animation: cardFadeIn linear forwards;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+}
+
+.project-card:hover {
+    border-color: var(--accent-purple);
+    box-shadow: 0 25px 50px rgba(189, 95, 255, 0.1); /* Soft purple glow on hover */
+    transform: translateY(-10px);
+}
+
+@keyframes cardFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Technical Skills heading Reveal --- */
+.skill-heading {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: cardFadeIn linear forwards;
+    animation-timeline: view();
+    animation-range: entry 20% cover 50%;
+}
+
+/* --- Box PNG Fade-In Styling (Synced with Theme) --- */
+.floating-box {
+    position: absolute;
+    right: 110px; 
+    top: 5%;
+    width: 280px; 
+    z-index: 1;
+    pointer-events: none;
+  
+    /* Fade-in Animation settings */
+    opacity: 0;
+    transform: translateY(80px); 
+    
+    /* Scroll-driven logic */
+    animation: boxFadeInUp linear forwards;
+    animation-timeline: view();
+    animation-range: entry 5% cover 30%; 
+}
+
+@keyframes boxFadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(8deg); /* Slightly more rotation for dynamic feel */
+    }
+}
+
+/* Responsive: Mobile adjustments */
+@media (max-width: 1024px) {
+    .floating-box { 
+        width: 150px; 
+        right: 20px; 
+        top: 2%; /* Mobile par heading ke kareeb */
+    }
+    .project-card {
+        padding: 30px;
+        min-height: 300px;
+    }
+}
+/* --- STACKED CARDS SECTION --- */
+.stack-container {
+    width: 100%;
+    /* Parent container ki height cards ki tadad ke hisab se set karein */
+    min-height: 300vh; 
+    position: relative;
+    padding: 100px 0;
+    background: var(--rich-black);
+}
+
+.stack-card {
+    position: sticky;
+    top: 15vh; /* Card screen ke top se kahan rukega */
+    width: 90%;
+    max-width: 1200px;
+    height: 550px;
+    margin: 0 auto 100px auto; /* Gap between cards in scroll */
+    background: rgba(18, 18, 18, 0.8); /* Deep Grey with transparency */
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(189, 95, 255, 0.2);
+    border-radius: 40px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 -20px 50px rgba(0,0,0,0.5);
+    
+    /* Animation for shrinking when next card comes */
+    transform-origin: top center;
+    transition: transform 0.5s ease-out;
+}
+
+/* Har card ko alag z-index aur halka sa top offset dein */
+.card-1 { z-index: 1; top: 15vh; }
+.card-2 { z-index: 2; top: 18vh; }
+.card-3 { z-index: 3; top: 21vh; }
+
+/* Card Content Styling */
+.card-content {
+    padding: 60px;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-image {
+    width: 50%;
+    background-size: cover;
+    background-position: center;
+    border-left: 1px solid rgba(255,255,255,0.05);
+}
+
+.card-num {
+    font-family: 'Archivo Black';
+    font-size: 5rem;
+    -webkit-text-stroke: 1px rgba(189, 95, 255, 0.4);
+    color: transparent;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+    </style>
+</head>
+<body>
+
+<section id="home">
+    <!-- 1. Hero Content (Ab ye base layer par hai) -->
+     <!-- Blue Glow Lights -->
+    <div class="glow-left"></div>
+    <div class="glow-right"></div>
+    <div class="hero-wrapper" style="z-index: 1; position: absolute; top: 10vh; text-align: center; width: 100%;">
+        <h1 class="hero-title">HI, I'M KAIF</span></h1>
+        
+        <div class="hero-footer" style="margin-top: 300px; padding-left: 5%; text-align: left; width: 100%;">
+    <p class="hero-caption fade-in-up" style="
+    color: var(--text-gray); 
+    font-size: 1rem; 
+    line-height: 1.4; 
+    max-width: 300px;
+    font-family: 'Space Grotesk', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+">
+    <span style="color: white; font-weight: 700;">UI/UX Designer & Frontend Developer</span> <br> 
+    Specializing in High-Conversion Landing Pages <br>
+    & Web Progress Apps (PWA).
+</p>
+</div>
+</div>
+    </div>
+
+    <!-- 2. Spline Robot (Ab ye text ke upar layer hai) -->
+    <div class="spline-container" style="z-index: 10; pointer-events: none;">
+    <div class="blocker"></div> 
+    <iframe src='https://my.spline.design/genkubgreetingrobot-fTLovwtTIeFT1TmcdgIBRRto/' 
+        frameborder='0' 
+        style="pointer-events: auto; 
+               width: 100%; 
+               height: 100%;
+               /* Yahan se position change karein */
+               transform: scale(1.1) translateX(4%) translateY(15%);">
+</iframe>
+</div>
+
+  <div class="marquee-wrapper">
+    <div class="marquee-content">
+        <!-- Original Set -->
+        <div class="logo-item">NEXT.JS</div>
+        <div class="logo-item">TAILWIND CSS</div>
+        <div class="logo-item">THREE.JS</div>
+        <div class="logo-item">FRAMER MOTION</div>
+        <div class="logo-item">FIGMA</div>
+        <div class="logo-item">SHADCN/UI</div>
+        <div class="logo-item">GSAP</div>
+        
+
+    </div>  
+</div>
+
+    
+  <div class="bento-container bento-left">
+    <div class="bento-item">
+        <img src="friday.png" alt="Friday AI" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="uiux.png" alt="" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="python.png" alt="" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="flask.png" alt="" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="azure.png" alt="" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="react.png" alt="" class="bento-img">
+    </div>
+</div>
+
+<div class="bento-container bento-right">
+    <div class="bento-item">
+        <img src="hunvero.png" alt="Hunvero" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="location.png" alt="Daska" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="calendar.png" alt="2026" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="stark.png" alt="Stark" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="nextjs.png" alt="NextJS" class="bento-img">
+    </div>
+    <div class="bento-item">
+        <img src="figma.png" alt="Figma" class="bento-img">
+    </div>
+</div>
+
+</section>
+
+
+<section id="about-reveal" style="min-height: 140vh; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; background: var(--rich-black); position: relative; z-index: 2; padding-top: 10vh;">
+       <!-- Heart PNG Section -->
+        <div class="about-visual">
+    <!-- Floating Elements Container -->
+<div class="floating-elements">
+    <!-- Ye Left se Right jayengi -->
+    <img src="heart.png" class="scroll-element el-heart move-to-right">
+    <img src="crown.png" class="scroll-element el-crown move-to-right">
+    <!-- Ye Right se Left jayengi -->
+    <img src="statue.png" class="scroll-element el-statue move-to-left">
+    <img src="cloudy.png" class="scroll-element el-cloudy move-to-left">
+</div>
+       
+    <h2 class="reveal-text">
+        ABOUT ME
+    </h2>
+
+    <div style="max-width: 900px; width: 90%; text-align: center; margin-top: -40px; position: relative; z-index: 5;">
+        <p style="color: rgba(255,255,255,0.9); font-size: clamp(1.1rem, 2vw, 1.6rem); line-height: 1.8; font-weight: 300; font-family: 'Inter', sans-serif; letter-spacing: 0.5px;">
+            I am anoshay <span style="color: var(--electric-blue); font-weight: 600;">Digital Architect</span> specializing in developing cutting-edge web landing pages and Progressive Web Apps. 
+            <br><br>
+            My approach combines <span style="color: white; border-bottom: 1px solid var(--electric-blue);">clean code</span> with premium design principles like glassmorphism to create fast, responsive, and intuitive digital products. I help mature brands establish a sophisticated online presence through PWAs that offer a native-app feel directly in the browser.
+        </p>
+    </div>
+</section>
+    
+   <section id="work" style="z-index: 10;">
+    <div class="white-container" style="min-height: 100vh; padding-bottom: 100px;">
+        <!-- Yeh hai aapka box.png -->
+        <img src="box.png" class="floating-box" alt="Box Decoration">
+        
+        <!-- Skill Heading with Animation Class -->
+        <h2 class="skill-heading" style="font-size: clamp(3rem, 8vw, 6rem); font-family: 'Space Grotesk'; letter-spacing: -2px; line-height: 1;">
+            Technical Skills <br> 
+            <span style="color: var(--electric-blue);">& Expertise.</span>
+        </h2>
+
+        <div class="work-grid">
+            <!-- Card 1 -->
+            <div class="project-card">
+                <div>
+                    <h3 style="color: var(--electric-blue); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">01. Development</h3>
+                    <h3>Frontend <br> Architecture</h3>
+                </div>
+                <p>Building high-performance interfaces using React, Next.js, and Python-integrated AI voice systems.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="project-card">
+                <div>
+                    <h3 style="color: var(--electric-blue); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">02. Design</h3>
+                    <h3>UI/UX & <br> Visual Systems</h3>
+                </div>
+                <p>Specializing in premium dark aesthetics, Bento layouts, and Glassmorphism for modern digital products.</p>
+            </div>
+
+            <!-- Card 3 (Extra Card for Symmetry) -->
+            <div class="project-card">
+                <div>
+                    <h3 style="color: var(--electric-blue); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 20px;">03. Solutions</h3>
+                    <h3>E-commerce <br> & PWA</h3>
+                </div>
+                <p>Developing scalable Shopify stores and Progressive Web Apps that work seamlessly across all devices.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    <section id="experience" class="stack-container">
+    <div class="stack-card card-1">
+        <div class="card-content">
+            <span class="card-num">01</span>
+            <h3 style="color: var(--accent-purple); letter-spacing: 2px; text-transform: uppercase;">UI/UX Project</h3>
+            <h2 style="font-size: 3rem; font-family: 'Space Grotesk'; margin: 15px 0;">Stark Premium UI</h2>
+            <p style="color: var(--text-gray); line-height: 1.6;">Designed a futuristic dashboard system for a high-end fintech brand, focusing on glassmorphism and bento layouts.</p>
+            <a href="#" class="btn" style="width: fit-content; margin-top: 30px;">View Project</a>
+        </div>
+        <div class="card-image" style="background-image: url('uiux.png');"></div>
+    </div>
+
+    <div class="stack-card card-2">
+        <div class="card-content">
+            <span class="card-num">02</span>
+            <h3 style="color: var(--accent-purple); letter-spacing: 2px; text-transform: uppercase;">Web Development</h3>
+            <h2 style="font-size: 3rem; font-family: 'Space Grotesk'; margin: 15px 0;">Friday AI Assistant</h2>
+            <p style="color: var(--text-gray); line-height: 1.6;">A proactive AI guardian built with Python and React, featuring real-time voice interaction and research capabilities.</p>
+            <a href="#" class="btn" style="width: fit-content; margin-top: 30px;">View Project</a>
+        </div>
+        <div class="card-image" style="background-image: url('friday.png');"></div>
+    </div>
+
+    <div class="stack-card card-3">
+        <div class="card-content">
+            <span class="card-num">03</span>
+            <h3 style="color: var(--accent-purple); letter-spacing: 2px; text-transform: uppercase;">E-commerce</h3>
+            <h2 style="font-size: 3rem; font-family: 'Space Grotesk'; margin: 15px 0;">Hunvero Apparel</h2>
+            <p style="color: var(--text-gray); line-height: 1.6;">Full branding and Shopify integration for a modern clothing line, optimized for maximum conversions.</p>
+            <a href="#" class="btn" style="width: fit-content; margin-top: 30px;">View Project</a>
+        </div>
+        <div class="card-image" style="background-image: url('hunvero.png');"></div>
+    </div>
+</section>
+
+    <section id="contact" style="z-index: 50; margin-top: -60px;">
+        <div class="grey-container" style="min-height: 90vh; background: linear-gradient(145deg, #121212, #080808);">
+            <div class="contact-content">
+                <h2 style="font-size: clamp(2.5rem, 5vw, 4rem);">Get In Touch</h2>
+                <p style="color: var(--text-gray); font-size: 1.2rem;">Let's build something premium together.</p>
+                <a href="mailto:hello@example.com" class="btn">Start a Project</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
